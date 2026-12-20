@@ -31,7 +31,9 @@ def track_visit():
 
 def storefront_context(business):
     settings = StoreSettings.query.filter_by(business_id=business.id).first()
-    all_categories = Category.query.filter_by(business_id=business.id).order_by(Category.name, Category.id).all()
+    # Preserve the earliest-created category as the canonical display label when
+    # imported data contains duplicate names with different casing or spacing.
+    all_categories = Category.query.filter_by(business_id=business.id).order_by(Category.id).all()
     categories = []
     seen_names = set()
     for category in all_categories:
